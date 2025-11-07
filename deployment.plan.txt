@@ -1,0 +1,29 @@
+1. Get EC2 Public IP from Srushti
+2. Get PEM key file from Srushti
+3. SSH into EC2:
+   ssh -i "PATH/TO/KEY.pem" ubuntu@<EC2_IP>
+
+4. On EC2:
+   sudo apt update
+   sudo apt install python3-venv python3-pip git -y
+
+5. Clone backend branch:
+   git clone -b backend https://github.com/AryaRautt/EmpowerHer_AI.git
+   cd EmpowerHer_AI
+
+6. Create venv & install:
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+7. Export env variables:
+   export SNS_TOPIC_ARN="..."
+   export AWS_ACCESS_KEY_ID="..."
+   export AWS_SECRET_ACCESS_KEY="..."
+   export AWS_DEFAULT_REGION="us-east-1"
+
+8. Run backend:
+   python3 app.py
+
+9. Give URL to frontend:
+   http://<EC2_IP>:5000
